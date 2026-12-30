@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart-Vision — a vision pipeline you can look inside</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="name">Smart-Vision</span>
+  </div>
+  <p class="tag" data-en="Segment a frame, name every shape, and see where it breaks." data-ar="قسّم الصورة، سمِّ كل شكل، وشوف فين بيتلخبط.">Segment a frame, name every shape, and see where it breaks.</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="ar">ع</button>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="frame" id="frame">
+      <img id="scene" alt="A synthetic scene of coloured shapes" width="480" height="360">
+      <div class="overlay" id="overlay">
+        <canvas id="boxes" width="480" height="360"></canvas>
+      </div>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Reveal detections" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span></span>
+      </div>
+      <span class="frame-label left" data-en="raw frame" data-ar="الصورة الأصلية">raw frame</span>
+      <span class="frame-label right" data-en="what it found" data-ar="اللي لقاه">what it found</span>
+    </div>
+    <div class="controls">
+      <div class="stepper">
+        <button type="button" id="prev" aria-label="Previous scene">‹</button>
+        <span><b id="seed">4</b> <em data-en="/ 40 scenes" data-ar="/ 40 مشهد">/ 40 scenes</em></span>
+        <button type="button" id="next" aria-label="Next scene">›</button>
+      </div>
+      <div class="lights" role="group" aria-label="Lighting">
+        <button type="button" data-dim="1" class="on" data-en="Daylight" data-ar="نهار">Daylight</button>
+        <button type="button" data-dim="0.55" data-en="Dim" data-ar="إضاءة ضعيفة">Dim</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <h2 data-en="This frame" data-ar="المشهد ده">This frame</h2>
+    <div class="score" id="score">
+      <div class="row"><span data-en="precision" data-ar="الدقة">precision</span><b id="p">—</b></div>
+      <div class="row"><span data-en="recall" data-ar="الاسترجاع">recall</span><b id="r">—</b></div>
+      <div class="row"><span data-en="shape named right" data-ar="الشكل الصح">shape named right</span><b id="s">—</b></div>
+    </div>
+    <p class="meta"><b id="ms">—</b> <span data-en="ms for this frame" data-ar="مللي ثانية للمشهد">ms for this frame</span> · <span id="counts">—</span></p>
+    <h3 data-en="Found" data-ar="اللي اتلقى">Found</h3>
+    <ul class="chips" id="chips"></ul>
+    <p class="empty" id="empty" hidden data-en="Nothing above the size floor. Either the shapes are gone or they are too small to trust." data-ar="مفيش حاجة فوق حد الحجم. يا الأشكال مش موجودة يا أصغر من إننا نثق فيها.">Nothing above the size floor.</p>
+  </aside>
+
+  <section class="bench">
+    <h2 data-en="The same forty scenes, twice" data-ar="نفس الأربعين مشهد، مرتين">The same forty scenes, twice</h2>
+    <div class="cards">
+      <article class="bcard"><h3 data-en="Daylight" data-ar="نهار">Daylight</h3><dl id="b1"></dl></article>
+      <article class="bcard"><h3 data-en="Dim, 55% brightness" data-ar="إضاءة ٥٥٪">Dim, 55% brightness</h3><dl id="b2"></dl></article>
+    </div>
+    <p class="foot" data-en="Forty generated scenes, 149 shapes, matched at IoU 0.5 or better. The detector is colour quantising plus flood fill plus a fill-ratio guess, so dim light confuses the colour step first." data-ar="أربعين مشهد متولّد، ١٤٩ شكل، بيتطابقوا عند تداخل ٠٫٥ أو أكتر. الكاشف بيقرّب الألوان ويملا المناطق ويخمّن الشكل من نسبة الامتلاء، فالضوء الضعيف بيلخبط خط اللون الأول.">Forty generated scenes, 149 shapes, matched at IoU 0.5 or better.</p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
