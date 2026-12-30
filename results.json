@@ -1,0 +1,61 @@
+{
+  "scenes": 40,
+  "conditions": {
+    "daylight": {
+      "matched": 149,
+      "shapes": 149,
+      "false_positives": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "shape_accuracy": 0.9933,
+      "mean_ms": 81.02,
+      "p95_ms": 89.63
+    },
+    "dim": {
+      "matched": 143,
+      "shapes": 149,
+      "false_positives": 43,
+      "missed": 6,
+      "precision": 0.7688,
+      "recall": 0.9597,
+      "shape_accuracy": 0.8741,
+      "mean_ms": 192.96,
+      "p95_ms": 194.99
+    }
+  },
+  "shapes": 149,
+  "matched": 149,
+  "false_positives": 0,
+  "missed": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "shape_correct": 148,
+  "shape_wrong": 1,
+  "shape_accuracy": 0.9933,
+  "mean_ms": 81.5,
+  "p95_ms": 89.37,
+  "per_class": {
+    "circle": {
+      "correct": 51,
+      "total": 51
+    },
+    "rect": {
+      "correct": 45,
+      "total": 45
+    },
+    "triangle": {
+      "correct": 52,
+      "total": 53
+    }
+  },
+  "misses": [
+    {
+      "seed": 11,
+      "true": "triangle",
+      "said": "circle",
+      "iou": 1.0
+    }
+  ]
+}
